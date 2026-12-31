@@ -1,0 +1,17 @@
+{
+  "appId": "com.tidepoolpals.game",
+  "appName": "Tidepool Pals",
+  "webDir": "dist",
+  "backgroundColor": "#2ccbd0",
+  "server": {
+    "errorPath": "update.html"
+  },
+  "android": {
+    "minWebViewVersion": 105
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT"
+    }
+  }
+}

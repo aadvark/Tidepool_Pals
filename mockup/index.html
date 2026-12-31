@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidepool Pals game plan</title>
+<meta name="claude:search" content="Plan and playable mockup for Tidepool Pals, a cute match-three puzzle game in the family of Bejeweled and Candy Crush. Play three sample levels on a phone-shaped board, look at the screen designs, and read the level, platform and build plan. Bright turquoise lagoon with sea creature characters.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800;900&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--ink:#06364a;--aqua:#2ccbd0;--deep:#0a4a68;--coral:#ff6478;--sun:#ffd23f;--sand:#ffeec2;--h:Grandstander,"Comic Sans MS",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--aqua);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7vw,84px);font-weight:900;color:#fff;-webkit-text-stroke:12px var(--deep);paint-order:stroke fill;letter-spacing:.01em}
+h2{font-size:clamp(32px,4vw,46px);font-weight:800}h3{font-size:22px;font-weight:800}
+p{margin:0;max-width:62ch}
+section,header{position:relative;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto;position:relative}
+.lead{font-size:19px;margin-top:12px}
+header{background:linear-gradient(#8ff0e4,#2ccbd0 45%,#0f9fbf);overflow:hidden;padding-block:clamp(24px,4vw,48px) 90px}
+.sea{position:absolute;inset:0;width:100%;height:100%}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);gap:clamp(20px,5vw,70px);align-items:center}
+.hero .lead{font-weight:700;max-width:34ch;font-size:21px;line-height:1.4}
+.pip{width:min(100%,400px);display:block;margin-top:14px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero>div:last-child{max-width:390px;width:100%;margin:auto}.pip{width:200px;margin-bottom:-14px}}
+/* playable phone */
+.ph{background:#073449;border-radius:44px;padding:11px;box-shadow:0 16px 0 #0733492e}
+.scr{border-radius:34px;overflow:hidden;position:relative;background:linear-gradient(#a6f5ea,#35c4d3 60%,#ffe3a0 60.2%,#ffd37e);padding:16px 12px 14px}
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:stretch}
+.hud>div{background:#fff;border-radius:18px;padding:7px 12px;text-align:center;font-weight:800;font-size:14px;line-height:1.2}
+.hud b{display:block;font:900 27px/1 var(--h)}
+#goals{display:flex;justify-content:center;gap:14px;align-items:center}
+#goals span{display:flex;align-items:center;gap:4px;font:800 20px/1 var(--h)}#goals svg{width:34px;height:34px}
+#goals .ok{color:#0b7d57}
+#say{height:34px;display:grid;place-items:center;font:800 17px/1 var(--h);text-align:center}
+#board{position:relative;aspect-ratio:7/8;background:#0a5f7f;border-radius:20px;border:6px solid #fff;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#board:focus-visible{outline:4px solid var(--sun)}
+#board>*{position:absolute;left:0;top:0;width:14.2857%;height:12.5%;pointer-events:none}
+.cell{padding:2px}.cell::before{content:"";display:block;height:100%;border-radius:11px;background:#ffffff1c}
+.cell.sand::before{background:#ffdc8c;box-shadow:inset 0 -5px 0 #e9b456}
+.pc{transition:transform .24s cubic-bezier(.3,1.25,.6,1)}
+.pc svg{width:100%;height:100%;display:block;padding:5%;transition:transform .2s,opacity .2s}
+.pc.pop svg{transform:scale(1.45);opacity:0}
+.pc.sel svg{animation:w .5s infinite}.pc.hint svg{animation:w .6s 4}
+@keyframes w{25%{transform:rotate(-9deg) scale(1.08)}75%{transform:rotate(9deg) scale(1.08)}}
+#cur{border:4px solid var(--sun);border-radius:14px;display:none}#board:focus-visible #cur{display:block}
+.pts{z-index:3;display:grid;place-items:center;font:900 24px/1 var(--h);color:#fff;-webkit-text-stroke:5px var(--deep);paint-order:stroke fill;animation:up .8s forwards}
+@keyframes up{to{margin-top:-40px;opacity:0}}
+.bar{display:flex;gap:8px;margin-top:12px}
+button{font:800 17px/1 var(--h);color:var(--ink);background:#fff;border:0;border-radius:16px;min-height:46px;padding:4px 14px 0;cursor:pointer;flex:1;box-shadow:0 4px 0 #0a4a6833}
+button:active{transform:translateY(3px);box-shadow:none}button:focus-visible{outline:4px solid var(--deep);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sun)}
+#over{position:absolute;inset:0;background:#06364ab8;display:grid;place-items:center;padding:24px;z-index:5}#over[hidden]{display:none}
+#over>div{background:#fffaf0;border-radius:30px;padding:22px;text-align:center;width:100%}
+#over button{background:var(--coral);width:100%;margin-top:16px;font-size:21px;min-height:54px;color:#3a0610}
+#over p{margin:6px auto 0}#over svg{width:120px;height:110px}.st svg{width:54px!important;height:54px!important}
+/* screens */
+.beach{background:var(--sand)}
+.phs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:34px}
+figure{margin:0}.phs svg.m{width:100%;display:block;border-radius:15%/7.4%;border:7px solid #073449;background:#073449}
+figcaption{margin-top:12px;font-size:16px;line-height:1.4}figcaption b{display:block;font:800 20px/1.2 var(--h)}
+@media(max-width:900px){.phs{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 12px}.phs figure{flex:0 0 240px;scroll-snap-align:center}}
+.wide{margin-top:46px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:30px;align-items:center}.wide svg{width:100%;display:block;border-radius:18px;border:6px solid #073449}
+@media(max-width:760px){.wide{grid-template-columns:minmax(0,1fr)}}
+.cast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:28px;text-align:center}.cast svg{width:100%;max-width:150px;display:block;margin:auto}
+.cast b{font:800 20px/1.2 var(--h)}
+.pow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:44px}.pow>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}.pow svg{width:96px;background:#0a5f7f;border-radius:24px;padding:8px}
+@media(max-width:860px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}.pow{grid-template-columns:minmax(0,1fr);gap:16px}}
+.coral{background:var(--coral);color:#33040d}
+.deep{background:var(--deep);color:#fff}
+#ch{display:flex;align-items:flex-end;gap:2px;height:240px;margin-top:34px;border-bottom:3px solid #ffffff66}
+#ch i{flex:1;border-radius:4px 4px 0 0}
+.wl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:14px}.wl p{font-size:16px;line-height:1.4;margin-top:4px}.wl small{font-size:15px;font-weight:800}
+@media(max-width:860px){.wl{grid-template-columns:minmax(0,1fr)}.wl>div{border-left:0;display:grid;grid-template-columns:26px 1fr;column-gap:12px}.wl>div>*{grid-column:2}.wl>div::before{content:"";grid-row:1/4;background:var(--c);border-radius:8px}}
+.plat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;margin-top:30px}.plat h3{font-size:28px;margin-bottom:8px}
+ol{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}ol li{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:4px 28px;padding-bottom:14px;border-bottom:3px dotted #06364a55}
+ol b,.ask b{font:800 22px/1.2 var(--h)}
+@media(max-width:760px){.plat{grid-template-columns:minmax(0,1fr)}ol li{grid-template-columns:minmax(0,1fr)}}
+.ask{background:var(--sun)}.ask .plat p+p{margin-top:8px;font-weight:800}
+.note{margin-top:26px;font-size:15px}a{color:inherit;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pc,.pc svg{transition-duration:.01s}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a6f5ea"/><stop offset="1" stop-color="#1fb4cb"/></linearGradient>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#1597b4"/><stop offset="1" stop-color="#0a4a68"/></linearGradient>
+<linearGradient id="pearl" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#ffd9f0"/><stop offset="1" stop-color="#a8dcff"/></linearGradient>
+<g id="f"><g fill="#33203a"><ellipse cx="38" cy="54" rx="5.2" ry="6.4"/><ellipse cx="62" cy="54" rx="5.2" ry="6.4"/></g><g fill="#fff"><circle cx="40" cy="51.5" r="2.1"/><circle cx="64" cy="51.5" r="2.1"/></g><path d="M45 61q5 6 10 0" fill="none" stroke="#33203a" stroke-width="3" stroke-linecap="round"/><g fill="#ff4f7b" opacity=".45"><ellipse cx="29" cy="62" rx="5" ry="3.4"/><ellipse cx="71" cy="62" rx="5" ry="3.4"/></g></g>
+<symbol id="s0" viewBox="0 0 100 100"><path d="M50 12 61 38 89 41 68 60 74 87 50 73 26 87 32 60 11 41 39 38Z" fill="#e65a18" stroke="#e65a18" stroke-width="16" stroke-linejoin="round"/><path d="M50 12 61 37 88 40 67 58 73 82 50 69 27 82 33 58 12 40 39 37Z" fill="#ff8a3a" stroke="#ff8a3a" stroke-width="11" stroke-linejoin="round"/><g fill="#ffc08a"><circle cx="50" cy="18" r="3.5"/><circle cx="50" cy="29" r="3"/><circle cx="17" cy="42" r="3"/><circle cx="83" cy="42" r="3"/><circle cx="29" cy="79" r="3"/><circle cx="71" cy="79" r="3"/></g><use href="#f"/></symbol>
+<symbol id="s1" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-width="9"><path d="M26 66q-7 10 0 24M42 68q7 12 0 24M58 68q-7 12 0 24M74 66q7 10 0 24" stroke="#8a45e0"/></g><path d="M8 60C8 26 26 7 50 7s42 19 42 53c0 11-9 14-14 6-5 9-13 9-18 1-5 8-15 8-20 0-5 8-13 8-18-1-5 8-14 5-14-6Z" fill="#b276ff"/><path d="M20 38C24 24 33 16 45 15" stroke="#e9d5ff" stroke-width="7" stroke-linecap="round" fill="none"/><use href="#f" y="-7"/></symbol>
+<symbol id="s2" viewBox="0 0 100 100"><path d="M32 78h36l7 14q-25 7-50 0Z" fill="#d92f72"/><path d="M50 84C24 84 5 62 6 40c1-9 11-13 17-7 0-13 13-19 20-9 2-11 12-11 14 0 7-10 20-4 20 9 6-6 16-2 17 7 1 22-18 44-44 44Z" fill="#ff6fa5"/><path d="M50 82 23 33M50 82 43 26M50 82 57 26M50 82 77 33" stroke="#ffb3d0" stroke-width="4" fill="none" stroke-linecap="round"/><use href="#f" y="-1"/></symbol>
+<symbol id="s3" viewBox="0 0 100 100"><path d="M50 3l8 13 13-9 2 15 16-2-4 15 14 6-10 11 9 12-15 4 1 16-15-3-5 14-14-8-14 8-5-14-15 3 1-16-15-4 9-12L1 41l14-6-4-15 16 2 2-15 13 9Z" fill="#eda200"/><circle cx="50" cy="51" r="36" fill="#ffd326"/><path d="M20 66a36 36 0 0 0 60 0q-30 14-60 0Z" fill="#fff3b8"/><path d="M25 38q6-13 18-16" stroke="#fff3b8" stroke-width="6" stroke-linecap="round" fill="none"/><use href="#f" y="-3"/></symbol>
+<symbol id="s4" viewBox="0 0 100 100"><g fill="#8edb58"><ellipse cx="15" cy="37" rx="13" ry="9" transform="rotate(35 15 37)"/><ellipse cx="85" cy="37" rx="13" ry="9" transform="rotate(-35 85 37)"/><ellipse cx="21" cy="84" rx="10" ry="8"/><ellipse cx="79" cy="84" rx="10" ry="8"/></g><rect x="12" y="10" width="76" height="78" rx="36" fill="#17864a"/><rect x="16" y="10" width="68" height="70" rx="32" fill="#2fb765"/><path d="M50 12l13 9-4 13H41l-4-13ZM22 32l10 3 2 10-14 4M78 32l-10 3-2 10 14 4" fill="#8be27a"/><ellipse cx="50" cy="60" rx="29" ry="23" fill="#b6ef7d"/><use href="#f" y="3"/></symbol>
+<symbol id="s5" viewBox="0 0 100 100"><path d="M50 24V12M50 13q-11-10-17 2M50 13q11-10 17 2" stroke="#bfe9ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M81 54q-2-13-13-17 9-7 18 0 6-8 13-3-1 14-10 19Z" fill="#1b66d8"/><path d="M5 58C5 36 24 24 47 24c27 0 45 17 45 36S74 92 48 92 5 79 5 58Z" fill="#3d92ff"/><path d="M9 70c20 9 55 9 78 2-7 13-21 20-39 20S15 83 9 70Z" fill="#dff2ff"/><path d="M18 46q6-12 20-14" stroke="#a9d4ff" stroke-width="6" stroke-linecap="round" fill="none"/><use href="#f"/></symbol>
+<symbol id="s6" viewBox="0 0 100 100"><g fill="none" stroke-width="7"><circle cx="50" cy="50" r="43" stroke="#ff6478"/><circle cx="50" cy="50" r="37" stroke="#ffd23f"/><circle cx="50" cy="50" r="31" stroke="#3fd68b"/></g><circle cx="50" cy="50" r="29" fill="url(#pearl)"/><circle cx="38" cy="36" r="6" fill="#fff"/><use href="#f" x="0" y="-2"/></symbol>
+<symbol id="ph" viewBox="0 0 100 100"><path d="M20 32 3 50 20 68M80 32 97 50 80 68M12 50H30M70 50H88" stroke="#073449" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 32 3 50 20 68M80 32 97 50 80 68M12 50H30M70 50H88" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="pv" viewBox="0 0 100 100"><use href="#ph" transform="rotate(90 50 50)"/></symbol>
+<symbol id="pb" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#ffffff40" stroke="#fff" stroke-width="7" stroke-dasharray="16 9" stroke-linecap="round"/><path d="M22 34q6-11 17-15" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="star" viewBox="0 0 100 100"><path d="M50 14 61 38 87 41 68 59 73 85 50 72 27 85 32 59 13 41 39 38Z" fill="#ffcb1f" stroke="#e79a00" stroke-width="9" stroke-linejoin="round"/><path d="M50 22 57 41 40 41Z" fill="#fff1a8"/></symbol>
+<symbol id="star0" viewBox="0 0 100 100"><path d="M50 14 61 38 87 41 68 59 73 85 50 72 27 85 32 59 13 41 39 38Z" fill="#d6dfe2" stroke="#b3c2c8" stroke-width="9" stroke-linejoin="round"/></symbol>
+<symbol id="pip" viewBox="0 0 240 210"><path d="M176 172q52 8 54-32 2-14-10-10-20 22-54 18Z" fill="#7a4a2e"/><ellipse cx="120" cy="164" rx="70" ry="46" fill="#96603c"/><ellipse cx="120" cy="170" rx="46" ry="36" fill="#f0cfa2"/><circle cx="66" cy="42" r="17" fill="#7a4a2e"/><circle cx="174" cy="42" r="17" fill="#7a4a2e"/><circle cx="67" cy="43" r="8" fill="#e39a86"/><circle cx="173" cy="43" r="8" fill="#e39a86"/><path d="M46 80c0-44 34-66 74-66s74 22 74 66-32 62-74 62-74-18-74-62Z" fill="#96603c"/><path d="M62 52q16-26 48-28" stroke="#b9805a" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M62 98c0-24 24-24 36-30 12-8 32-8 44 0 12 6 36 6 36 30 0 28-28 38-58 38s-58-10-58-38Z" fill="#f7dfba"/><g fill="#2b1a22"><ellipse cx="85" cy="76" rx="10" ry="12.5"/><ellipse cx="155" cy="76" rx="10" ry="12.5"/><path d="M106 86q14-9 28 0 0 13-14 16-14-3-14-16Z"/></g><g fill="#fff"><circle cx="89" cy="71" r="4"/><circle cx="159" cy="71" r="4"/><ellipse cx="116" cy="88" rx="5" ry="2.4"/></g><path d="M101 108q10 12 19-4 9 16 19 4" fill="none" stroke="#2b1a22" stroke-width="4.5" stroke-linecap="round"/><path d="M110 113q10 16 20 0-5 3-10-6-5 9-10 6Z" fill="#ff6478"/><g fill="#ff7f8d" opacity=".55"><ellipse cx="72" cy="104" rx="10" ry="6.5"/><ellipse cx="168" cy="104" rx="10" ry="6.5"/></g><path d="M66 114l-28 4M66 122l-24 12M174 114l28 4M174 122l24 12" stroke="#7a4a2e" stroke-width="3" stroke-linecap="round"/><use href="#s2" x="88" y="136" width="64" height="64"/><ellipse cx="83" cy="168" rx="18" ry="13" fill="#7a4a2e" transform="rotate(25 83 168)"/><ellipse cx="157" cy="168" rx="18" ry="13" fill="#7a4a2e" transform="rotate(-25 157 168)"/></symbol>
+<symbol id="coral" viewBox="0 0 100 100"><path d="M48 100V48M48 74Q20 72 22 42M48 62q28 0 28-34M22 56Q8 52 8 38M76 44q14-2 15-16M48 48q-6-20-2-34" stroke="currentColor" stroke-width="13" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="kelp" viewBox="0 0 60 200"><path d="M30 200Q8 150 30 110T30 4" stroke="#138a6a" stroke-width="9" stroke-linecap="round" fill="none"/><g fill="#22b183"><ellipse cx="12" cy="150" rx="13" ry="7" transform="rotate(30 12 150)"/><ellipse cx="42" cy="128" rx="13" ry="7" transform="rotate(-30 42 128)"/><ellipse cx="46" cy="84" rx="13" ry="7" transform="rotate(-30 46 84)"/><ellipse cx="18" cy="60" rx="13" ry="7" transform="rotate(30 18 60)"/><ellipse cx="42" cy="32" rx="13" ry="7" transform="rotate(-30 42 32)"/></g></symbol>
+</defs></svg>
+
+<header>
+<svg class="sea" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" opacity=".17"><path d="M120-20h110L70 800H-140ZM400-20h70L400 800H250ZM700-20h130l110 820H740ZM980-20h60l280 820h-160Z"/></g><path d="M0 590q180-90 380-20t420-30 400 20v240H0Z" fill="#0f8fb0" opacity=".45"/><path d="M0 720q220-70 460-20t420-14 320 16v98H0Z" fill="#ffd98a"/><path d="M0 756q300-50 620-6t580-12v62H0Z" fill="#ffeec2"/><use href="#kelp" x="20" y="470" width="80" height="270"/><use href="#kelp" x="78" y="540" width="60" height="200"/><use href="#kelp" x="1110" y="450" width="86" height="290"/><g color="#ff6478"><use href="#coral" x="500" y="620" width="120" height="110"/></g><g color="#ffb02e"><use href="#coral" x="590" y="660" width="76" height="70"/></g><g color="#b276ff"><use href="#coral" x="1030" y="630" width="110" height="105"/></g><g fill="none" stroke="#fff" stroke-width="4" opacity=".8"><circle cx="690" cy="250" r="16"/><circle cx="590" cy="130" r="9"/><circle cx="640" cy="420" r="12"/><circle cx="655" cy="500" r="8"/><circle cx="1150" cy="220" r="18"/></g></svg>
+<div class="in hero"><div><h1>Tidepool Pals</h1><p class="lead">Match cute sea creatures and help Pip the otter bring a faded reef back to life. The board here is playable.</p><svg class="pip" viewBox="0 0 240 210" role="img" aria-label="Pip the otter holding a pink shell"><use href="#pip"/></svg></div>
+<div><div class="ph"><div class="scr"><div class="hud"><div>Moves<b id="mv">20</b></div><div id="goals"></div><div>Score<b id="sc">0</b></div></div><div id="say" role="status">Swipe two pals to swap them</div>
+<div id="board" tabindex="0" role="application" aria-label="Match-three board. Arrow keys move, Enter picks a pal, then an arrow swaps it."></div>
+<div class="bar"><button id="hb">Hint</button><button id="rb">Restart</button><button id="sb" aria-pressed="true">Sound</button></div>
+<div id="over" hidden></div></div></div></div></div></header>
+
+<section class="beach"><div class="in"><h2>How it looks</h2><p class="lead">Every screen is bright water, chunky shapes and one obvious button.</p>
+<div class="phs" id="phs" tabindex="0" aria-label="Phone screens"></div>
+<div class="wide"><svg id="web" viewBox="0 0 900 520" role="img" aria-label="Desktop layout with goals on the left, board in the centre and boosters on the right"></svg><div><h3>Web and Facebook on desktop</h3><p style="margin-top:8px">The board stays the same size and shape. Goals and boosters move to the sides, so a wide window never feels empty.</p></div></div>
+</div></section>
+
+<section style="background:#fff"><div class="in"><h2>Meet the pals</h2><p class="lead">Each one has its own outline as well as its own colour, so the game still works for colour-blind players.</p><div class="cast" id="cast"></div>
+<div class="pow" id="pow"></div><p class="lead" style="margin-top:34px">Swap two power pals into each other and both go off together. You can make all three on the board above.</p></div></section>
+
+<section class="deep"><div class="in"><h2>100 levels at launch, each world with one new idea</h2><p class="lead">Taller bars are harder levels. Every fifth level pushes, every tenth is a boss, and an easier one always follows.</p><div id="ch" role="img" aria-label="Difficulty rises in waves over 100 levels, from about 4 percent of first tries lost to about 60 percent"></div><div class="wl" id="wl"></div>
+<p class="note">Bar height is the share of first tries we aim for players to lose: about 4% on level 1 and about 60% on level 100. These are design targets. An automatic player will run every level many times to tune them before people test it.</p></div></section>
+
+<section class="coral"><div class="in"><h2>One game, released in three places</h2><div class="plat">
+<div><h3>Web app first</h3><p>Plays in any browser, installs to the home screen and works offline. It is the quickest to test and gives us a live link to show.</p></div>
+<div><h3>Android second</h3><p>The same game packaged for Google Play, with vibration and the back button handled. A newer personal developer account must first run a closed test with 12 people for 14 days.</p></div>
+<div><h3>Facebook third</h3><p>Meta must accept you as an approved partner before a game goes live. It asks for a verified business and links to live games, and a rejected applicant waits 180 days. So we apply once the other two are out.</p></div></div>
+<p class="note">Rules checked December 2026: <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en">Google Play testing</a>, <a href="https://developers.facebook.com/documentation/games/launch/approved-partner-program.md">Meta partner program</a>. Read from search summaries, so confirm them before you apply.</p></div></section>
+
+<section class="beach"><div class="in"><h2>Build order</h2><ol>
+<li><b>Rules engine</b><span>Matching, power pals, blockers and goals in TypeScript, kept separate from the graphics so every rule can be tested.</span></li>
+<li><b>First 20 levels</b><span>World one, finished: animation, sound, music, map, tutorial and saved progress. You play it before anything else is built.</span></li>
+<li><b>All 100 levels</b><span>Worlds two to five with their blockers. Levels are small data files, so adding more later needs no new code.</span></li>
+<li><b>Web release</b><span>Installable web app, tuned to run smoothly on inexpensive phones.</span></li>
+<li><b>Android release</b><span>Packaged with Capacitor for Android 16 (API level 36), plus store icon, screenshots and privacy form.</span></li>
+<li><b>Facebook release</b><span>Meta's Instant Games kit (version 8.0) added, tested privately, then submitted.</span></li></ol></div></section>
+
+<section class="ask"><div class="in"><h2>Three choices for you</h2><div class="plat">
+<div><h3>Is this the right world?</h3><p>Tide pool creatures, an otter guide and the name Tidepool Pals.</p><p>Suggested: keep it. The name still needs a trademark and store search.</p></div>
+<div><h3>How should it earn?</h3><p>Completely free, optional reward videos, or paid boosters.</p><p>Suggested: launch free with no lives or timers, then add optional videos if people keep playing.</p></div>
+<div><h3>Do you have a registered business?</h3><p>Facebook needs one. The web app doesn't, and Android can use a personal account.</p><p>Suggested: if not, start with web and Android and decide on Facebook later.</p></div></div></div></section>
+
+<script>{
+const $=i=>document.getElementById(i),U=(id,x,y,w)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${w}"/>`,S=id=>`<svg viewBox="0 0 100 100" aria-hidden="true">${U(id,0,0,100)}</svg>`;
+/* ---------- static screens ---------- */
+const T=(x,y,s,t,c='#06364a',e='')=>`<text x="${x}" y="${y}" font-family="Grandstander,Comic Sans MS,sans-serif" font-weight="800" font-size="${s}" fill="${c}" text-anchor="middle" ${e}>${t}</text>`;
+const B=(x,y,w,h,t,c='#ff6478')=>`<rect x="${x}" y="${y+5}" width="${w}" height="${h}" rx="${h/2.4}" fill="#06364a" opacity=".25"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2.4}" fill="${c}"/>${T(x+w/2,y+h*.67,h*.46,t,'#33040d')}`;
+const O='stroke="#0a4a68" stroke-width="9" paint-order="stroke" stroke-linejoin="round"',floor='<path d="M0 520q80-30 160-8t140-10v118H0Z" fill="#ffd98a"/><path d="M0 560q120-26 300-4v64H0Z" fill="#ffeec2"/>',rays='<path d="M40 0h40L10 620H-70ZM170 0h50l50 620h-90Z" fill="#fff" opacity=".18"/>';
+const map=[[150,560],[225,520],[235,455],[165,425],[85,395],[62,330],[125,290],[205,268],[240,205],[170,170],[90,145]];
+const bd=(x,y,c,n,m,seed)=>{let o=`<rect x="${x-6}" y="${y-6}" width="${n*c+12}" height="${m*c+12}" rx="16" fill="#0a5f7f" stroke="#fff" stroke-width="5"/>`;for(let r=0;r<m;r++)for(let i=0;i<n;i++)o+=`<rect x="${x+i*c+2}" y="${y+r*c+2}" width="${c-4}" height="${c-4}" rx="9" fill="#fff" opacity=".12"/>`+U('s'+((i*2+r*3+(i*r+seed)%4)%6),x+i*c+3,y+r*c+3,c-6);return o};
+const scr=[
+['Home','Reopens on the level you were playing. One tap to play.',`<rect width="300" height="620" fill="url(#sky)"/>${rays}${T(150,110,50,'Tidepool','#fff',O)}${T(150,160,50,'Pals','#fff',O)}<svg x="30" y="205" width="240" height="210"><use href="#pip"/></svg>${floor}<g color="#ff6478"><use href="#coral" x="0" y="470" width="80" height="75"/></g><g color="#b276ff"><use href="#coral" x="225" y="465" width="75" height="75"/></g>${B(50,440,200,66,'Play 27')}${U('s3',12,170,48)}${U('s5',238,178,52)}${U('s0',215,555,48)}${U('s4',38,556,46)}`],
+['Reef map','Each star you win brings a patch of coral back.',`<rect width="300" height="620" fill="url(#sky)"/><path d="M0 120q60-40 90 20t-20 130-70 60ZM300 280q-60 10-60 90t-50 130 110 90Z" fill="#ffe3a0"/><path d="M0 460q70-20 90 50t70 110H0Z" fill="#ffe3a0"/><polyline points="${map.join(' ')}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 20"/><g color="#ff6478"><use href="#coral" x="6" y="500" width="70" height="66"/><use href="#coral" x="238" y="330" width="56" height="54"/></g><g color="#b276ff"><use href="#coral" x="252" y="540" width="46" height="46"/></g><g color="#a9bfc4"><use href="#coral" x="6" y="175" width="60" height="56"/><use href="#coral" x="240" y="100" width="52" height="50"/></g>${map.map(([x,y],i)=>`<circle cx="${x}" cy="${y+4}" r="25" fill="#06364a" opacity=".25"/><circle cx="${x}" cy="${y}" r="${i==6?29:24}" fill="${i<6?'#ffd23f':i==6?'#ff6478':'#d9f3f3'}" stroke="#fff" stroke-width="5"/>${T(x,y+8,22,21+i)}`).join('')}<svg x="76" y="180" width="98" height="86" viewBox="0 0 240 210"><use href="#pip"/></svg><rect width="300" height="76" fill="#0a4a68"/>${T(150,51,24,'Kelp Garden','#fff')}`],
+['Level card','Shows the goal and the new idea before you spend a move.',`<rect width="300" height="620" fill="url(#night)"/>${floor}<rect x="22" y="120" width="256" height="390" rx="34" fill="#fffaf0"/><svg x="90" y="42" width="120" height="105" viewBox="0 0 240 210"><use href="#pip"/></svg>${T(150,196,34,'Level 27')}${T(150,232,19,'Collect')}${U('s1',62,244,70)}${U('s4',168,244,70)}${T(97,340,26,18)}${T(203,340,26,18)}<rect x="42" y="358" width="216" height="62" rx="18" fill="#c9f4ee"/><use href="#kelp" x="54" y="362" width="18" height="54"/>${T(168,384,17,'Match beside kelp')}${T(168,406,17,'to untangle it')}${B(52,436,196,56,'Dive in')}`],
+['Win','Leftover moves turn into fireworks and bonus points.',`<rect width="300" height="620" fill="url(#sky)"/>${rays}${floor}<g fill="#ffd23f"><circle cx="40" cy="90" r="8"/><circle cx="262" cy="120" r="10"/><circle cx="250" cy="330" r="7"/></g><g fill="#ff6478"><circle cx="75" cy="50" r="7"/><circle cx="225" cy="60" r="9"/><circle cx="30" cy="300" r="9"/></g>${T(150,130,48,'Splash!','#fff',O)}${U('star',22,160,84)}${U('star',96,138,108)}${U('star',194,160,84)}<svg x="45" y="250" width="210" height="184" viewBox="0 0 240 210"><use href="#pip"/></svg>${T(150,466,32,'12,480')}${B(50,486,200,60,'Next level')}`]];
+$('phs').innerHTML=scr.map(([h,p,s])=>`<figure><svg class="m" viewBox="0 0 300 620" role="img" aria-label="${h} screen">${s}</svg><figcaption><b>${h}</b>${p}</figcaption></figure>`).join('');
+$('web').innerHTML=`<rect width="900" height="520" fill="url(#sky)"/><path d="M100 0h90L60 520H-90ZM660 0h110l110 520H690Z" fill="#fff" opacity=".18"/><path d="M0 440q220-50 450-10t450-10v100H0Z" fill="#ffd98a"/><use href="#kelp" x="8" y="270" width="60" height="200"/><use href="#kelp" x="836" y="250" width="60" height="210"/><g color="#ff6478"><use href="#coral" x="790" y="400" width="80" height="76"/></g><rect x="44" y="34" width="196" height="224" rx="28" fill="#fffaf0"/>${T(142,76,28,'Level 27')}${U('s1',62,92,66)}${U('s4',156,92,66)}${T(95,186,24,'7')}${T(189,186,24,'11')}${T(142,232,24,'14 moves')}<svg x="40" y="276" width="220" height="192" viewBox="0 0 240 210"><use href="#pip"/></svg>${bd(282,40,56,6,8,1).replace(/$/,'')}<rect x="664" y="34" width="190" height="330" rx="28" fill="#fffaf0"/>${T(759,76,26,'Boosters')}${[['s6','Pearl'],['pb','Splash'],['pv','Wave']].map(([s,t],i)=>`<circle cx="712" cy="${128+i*86}" r="36" fill="#35c4d3"/>${U(s,686,102+i*86,52)}${T(800,136+i*86,22,t)}`).join('')}`;
+$('cast').innerHTML=['Twinkle','Wobble','Coco','Puff','Shelly','Bloop'].map((n,i)=>`<div>${S('s'+i)}<b>${n}</b></div>`).join('');
+$('pow').innerHTML=[[U('s5',0,0,100)+U('ph',0,0,100),'Match 4: Wave','Clears a whole row or column.'],[U('s0',0,0,100)+U('pb',0,0,100),'L or T shape: Splash','Clears everything around it.'],[U('s6',0,0,100),'Match 5: Rainbow pearl','Swap it with a pal to clear every pal of that kind.']].map(([s,h,p])=>`<div><svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+const W=[['Sunny Shallows','#ffd23f','Buried sand. Match on top to dig it out.'],['Kelp Garden','#5fe0a0','Kelp tangles that hold pals in place.'],['Pearl Grotto','#ff9fc4','Shut clams that open after two nearby matches.'],['Moonlight Lagoon','#c6a4ff','Bubbles that spread if you ignore them.'],['The Deep Glow','#6ec8ff','Currents that shift a row after every move.']];
+$('ch').innerHTML=Array.from({length:100},(_,i)=>{const l=i+1,b=4+40*(i/99)**.8+(l%10==0?16:l%5==0?8:l%5==1&&i?-6:0);return`<i style="height:${Math.max(4,b)/62*100}%;background:${W[i/20|0][1]}"></i>`}).join('');
+$('wl').innerHTML=W.map(([n,c,p],i)=>`<div style="--c:${c}"><h3 style="color:${c}">${n}</h3><small>Levels ${i*20+1} to ${i*20+20}</small><p>${p}</p></div>`).join('');
+
+/* ---------- playable board ---------- */
+const N=7,R=8,bo=$('board'),wait=ms=>new Promise(r=>setTimeout(r,ms)),rnd=n=>Math.random()*n|0;
+const LV=[{k:4,m:20,g:{0:12,1:12},s:[]},{k:5,m:22,g:{2:16,sand:12},s:[[3,2],[3,3],[3,4],[4,2],[4,3],[4,4],[5,2],[5,3],[5,4],[2,3],[6,3],[4,1]]},{k:6,m:24,g:{5:16,sand:16},s:[[0,0],[0,1],[1,0],[0,6],[0,5],[1,6],[7,0],[7,1],[6,0],[7,6],[7,5],[6,6],[3,3],[4,3],[3,2],[4,4]]}];
+let lv=0,g=[],cells=[],goal={},mv=0,sc=0,busy=false,sel=null,cur=[3,3],run=0,idle=0,snd=true,ac=null;
+const beep=(f,d=.16,ty='sine')=>{if(!snd||!ac)return;const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);v.gain.setValueAtTime(.13,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d)};
+const wake=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
+const at=(e,r,c)=>e.style.transform=`translate(${c*100}%,${r*100}%)`;
+const face=p=>p.e.innerHTML=`<svg viewBox="0 0 100 100">${U(p.p=='r'?'s6':'s'+p.k,0,0,100)}${p.p&&p.p!='r'?U('p'+p.p,0,0,100):''}</svg>`;
+const mk=(k,r,c,from=r)=>{const e=document.createElement('div'),p={k,p:'',e};e.className='pc';face(p);at(e,from,c);bo.append(e);return p};
+const ok=(r,c)=>r>=0&&c>=0&&r<R&&c<N,kd=(r,c)=>ok(r,c)&&g[r][c]&&g[r][c].p!='r'?g[r][c].k:-1;
+const runs=()=>{const o=[];for(const[dr,dc]of[[0,1],[1,0]])for(let r=0;r<R;r++)for(let c=0;c<N;c++){const k=kd(r,c);if(k<0||kd(r-dr,c-dc)==k)continue;const a=[];for(let i=0;kd(r+dr*i,c+dc*i)==k;i++)a.push([r+dr*i,c+dc*i]);if(a.length>2)o.push({a,d:dc?'h':'v'})}return o};
+const flip=(a,b)=>{const t=g[a[0]][a[1]];g[a[0]][a[1]]=g[b[0]][b[1]];g[b[0]][b[1]]=t},show=()=>g.forEach((w,r)=>w.forEach((p,c)=>p&&at(p.e,r,c)));
+const move=()=>{for(let r=0;r<R;r++)for(let c=0;c<N;c++)for(const[y,x]of[[r,c+1],[r+1,c]])if(ok(y,x)){const p=g[r][c],q=g[y][x];if(p.p=='r'||q.p=='r'||p.p&&q.p)return[[r,c],[y,x]];flip([r,c],[y,x]);const h=runs().length;flip([r,c],[y,x]);if(h)return[[r,c],[y,x]]}};
+const shuffle=()=>{let n=0;do{const f=g.flat();for(let i=f.length;i>1;){const j=rnd(i--);[f[i],f[j]]=[f[j],f[i]]}g=g.map((w,r)=>w.map((_,c)=>f[r*N+c]))}while((runs().length||!move())&&++n<400);show()};
+const say=t=>$('say').textContent=t;
+const hud=()=>{$('mv').textContent=mv;$('sc').textContent=sc;$('goals').innerHTML=Object.entries(goal).map(([k,n])=>`<span class="${n<=0?'ok':''}">${k=='sand'?'<svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="20" fill="#e9b456"/><rect x="12" y="12" width="76" height="64" rx="20" fill="#ffdc8c"/></svg>':S('s'+k)}${n<=0?'Done':n}</span>`).join('')};
+const start=n=>{run++;lv=n;const L=LV[n];g=[];cells=[];goal={...L.g};mv=L.m;sc=0;sel=null;busy=false;$('over').hidden=true;bo.innerHTML='';
+ for(let r=0;r<R;r++)for(let c=0;c<N;c++){const e=document.createElement('div');e.className='cell';at(e,r,c);bo.append(e);cells.push(e)}
+ for(const[r,c]of L.s)cells[r*N+c].classList.add('sand');
+ for(let r=0;r<R;r++){g.push([]);for(let c=0;c<N;c++){let k;do k=rnd(L.k);while(kd(r,c-1)==k&&kd(r,c-2)==k||r>1&&kd(r-1,c)==k&&kd(r-2,c)==k);g[r].push(mk(k,r,c))}}
+ if(!move())shuffle();const u=document.createElement('div');u.id='cur';bo.append(u);at(u,...cur);hud();say(['Swipe two pals to swap them','Match on the sand to dig it up','Six pals now. Look for matches of 4'][n]);poke()};
+const poke=()=>{clearTimeout(idle);idle=setTimeout(hint,9000)};
+const hint=()=>{if(busy||!$('over').hidden)return;const m=move();if(m)m.forEach(([r,c])=>{const e=g[r][c].e;e.classList.remove('hint');void e.offsetWidth;e.classList.add('hint');setTimeout(()=>e.classList.remove('hint'),2500)})};
+const blast=async(set,keep,combo)=>{const me=run,q=[...set],add=(r,c)=>{const i=r*N+c;if(ok(r,c)&&!set.has(i)&&!keep.has(i)){set.add(i);q.push(i)}};
+ while(q.length){const i=q.pop(),r=i/N|0,c=i%N,p=g[r][c];if(!p||!p.p)continue;
+  if(p.p=='h')for(let x=0;x<N;x++)add(r,x);if(p.p=='v')for(let y=0;y<R;y++)add(y,c);
+  if(p.p=='b')for(let y=-1;y<2;y++)for(let x=-1;x<2;x++)add(r+y,c+x);
+  if(p.p=='r'){const k=p.t??rnd(LV[lv].k);g.forEach((w,y)=>w.forEach((z,x)=>z&&(k<0||z.k==k)&&add(y,x)))}}
+ const pts=set.size*10*combo;sc+=pts;const mid=[...set][set.size>>1]??0,f=document.createElement('div');f.className='pts';f.textContent=pts;at(f,mid/N|0,mid%N);bo.append(f);setTimeout(()=>f.remove(),800);
+ for(const i of new Set([...set,...keep.keys()])){const r=i/N|0,c=i%N,p=g[r][c];if(!p)continue;if(p.k in goal&&p.p!='r')goal[p.k]--;if(cells[i].classList.contains('sand')){cells[i].classList.remove('sand');goal.sand--}
+  if(keep.has(i)){p.p=keep.get(i);face(p)}else{p.e.classList.add('pop');setTimeout(()=>p.e.remove(),220);g[r][c]=null}}
+ beep(380*1.12**Math.min(combo,9));if(set.size>8)beep(180,.35,'triangle');hud();await wait(210);if(me!=run)return;
+ for(let c=0;c<N;c++){let y=R-1,n=0;for(let r=R-1;r>=0;r--)if(g[r][c]){if(r!=y){g[y][c]=g[r][c];g[r][c]=null}y--}for(;y>=0;y--)g[y][c]=mk(rnd(LV[lv].k),y,c,-1-n++)}
+ void bo.offsetWidth;show();await wait(270)};
+const cascade=async(sw=[],combo=1)=>{const me=run;for(let o;(o=runs()).length;combo++){const set=new Set,keep=new Map,seen=new Map;
+  o.forEach(x=>x.a.forEach(([r,c])=>{const i=r*N+c;seen.set(i,(seen.get(i)||0)+1);set.add(i)}));
+  for(const x of o){const id=x.a.map(([r,c])=>r*N+c),cross=id.find(i=>seen.get(i)>1),spot=id.find(i=>sw.includes(i))??id[id.length>>1];
+   if(id.length>4)keep.set(spot,'r');else if(cross!=null){if(keep.get(cross)!='r')keep.set(cross,'b')}else if(id.length==4)keep.set(spot,x.d=='h'?'v':'h')}
+  for(const i of [...keep.keys()]){if(g[i/N|0][i%N].p)keep.delete(i);else set.delete(i)}
+  if(combo>2)say(['Splash!','Super splash!','Tidal wave!'][Math.min(combo-3,2)]);await blast(set,keep,combo);if(me!=run)return;sw=[]}};
+const swap=async(a,b)=>{if(busy||mv<1||!ok(...b))return;busy=true;clearTimeout(idle);pick(null);const me=run,p=g[a[0]][a[1]],q=g[b[0]][b[1]],ia=a[0]*N+a[1],ib=b[0]*N+b[1];flip(a,b);show();beep(300,.08);await wait(230);if(me!=run)return;
+ const rb=p.p=='r'||q.p=='r',both=p.p&&q.p;
+ if(!rb&&!both&&!runs().length){flip(a,b);show();beep(170,.12);await wait(200);if(me==run){busy=false;poke()}return}
+ mv--;hud();
+ if(rb||both){const set=new Set([ia,ib]);
+  if(rb){const z=p.p=='r'?p:q,o=z==p?q:p;z.t=o.p=='r'?-1:o.k;if(o.p=='r')o.t=-1}else if('hv'.includes(p.p)&&'hv'.includes(q.p)){p.p='h';q.p='v'}
+  await blast(set,new Map,2);if(me!=run)return;await cascade([],2)}else await cascade([ia,ib]);
+ if(me!=run)return;const won=Object.values(goal).every(n=>n<=0);if(won||mv<1)return end(won);if(!move()){say('No moves left, so the tide mixes them');shuffle();await wait(300);if(me!=run)return}busy=false;poke()};
+const end=won=>{busy=true;clearTimeout(idle);const st=mv>=6?3:mv>=3?2:1,o=$('over'),last=lv==LV.length-1;if(won){sc+=mv*100;hud();[0,1,2].forEach(i=>setTimeout(()=>beep(440*1.25**i,.3),i*140))}
+ o.innerHTML=`<div><svg viewBox="0 0 240 210"><use href="#pip"/></svg><h2>${won?'Splash!':'So close!'}</h2>${won?`<div class="st">${[1,2,3].map(i=>S(i<=st?'star':'star0')).join('')}</div><p>${sc} points with ${mv} ${mv==1?'move':'moves'} left</p>`:'<p>Out of moves. Pip believes in you.</p>'}<button id="nx">${won?(last?'Play again from level 1':'Next level'):'Try again'}</button></div>`;o.hidden=false;$('nx').onclick=()=>start(won?(last?0:lv+1):lv);$('nx').focus({preventScroll:true})};
+const pick=a=>{if(sel)g[sel[0]][sel[1]]?.e.classList.remove('sel');sel=a;if(a)g[a[0]][a[1]].e.classList.add('sel')};
+const where=e=>{const b=bo.getBoundingClientRect(),k=6;return[Math.floor((e.clientY-b.top-k)/(b.height-2*k)*R),Math.floor((e.clientX-b.left-k)/(b.width-2*k)*N)]};
+let down=null;
+bo.addEventListener('pointerdown',e=>{wake();if(busy)return;const a=where(e);if(!ok(...a))return;if(sel&&Math.abs(sel[0]-a[0])+Math.abs(sel[1]-a[1])==1){const s=sel;down=null;swap(s,a);return}pick(a);down={a,x:e.clientX,y:e.clientY};try{bo.setPointerCapture(e.pointerId)}catch{}});
+bo.addEventListener('pointermove',e=>{if(!down||busy)return;const x=e.clientX-down.x,y=e.clientY-down.y;if(Math.max(Math.abs(x),Math.abs(y))<18)return;const[r,c]=down.a;down=null;swap([r,c],Math.abs(x)>Math.abs(y)?[r,c+Math.sign(x)]:[r+Math.sign(y),c]);pick(null)});
+for(const t of['pointerup','pointercancel'])bo.addEventListener(t,()=>down=null);
+bo.addEventListener('keydown',e=>{wake();const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(d){e.preventDefault();if(busy)return;const n=[cur[0]+d[0],cur[1]+d[1]];if(!ok(...n))return;const s=sel;cur=n;at($('cur'),...cur);if(s)swap(s,n)}else if(e.key=='Enter'||e.key==' '){e.preventDefault();if(!busy)pick(sel?null:[...cur])}});
+$('hb').onclick=()=>{wake();hint()};$('rb').onclick=()=>start(lv);$('sb').onclick=e=>{wake();snd=!snd;e.currentTarget.setAttribute('aria-pressed',snd)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({lv}));if(hot?.ready)hot.ready(d=>start(d?.lv||0));else start(hot?.data?.lv||0);
+window.__t=()=>({g:g.map(w=>w.map(p=>p&&p.k+p.p)),n:bo.querySelectorAll('.pc').length,mv,goal,lv,busy,m:busy?null:move(),over:!$('over').hidden});
+}</script></body></html>
