@@ -1,0 +1,6 @@
+/* The colours of each world, shared by the game and the landing page. */
+[data-world]{--top:#a6f5ea;--mid:#2ccbd0;--low:#0f9fbf;--hill:#0f8fb0;--sand:#ffd98a;--sand2:#ffeec2;--gap:#9be6e6;--dim:#8fb7bf;--rays:.17}
+[data-world="1"]{--top:#d6f7b0;--mid:#4fcf9b;--low:#168f80;--hill:#0f7a68;--sand:#b9d27a;--sand2:#dcebaa;--gap:#a5e6c1;--dim:#7fae97}
+[data-world="2"]{--top:#ffe3ee;--mid:#ff9fc6;--low:#c4609f;--hill:#a94b8c;--sand:#ffc2d6;--sand2:#ffe6ee;--gap:#ffc9de;--dim:#c79ab4}
+[data-world="3"]{--top:#1f2a6b;--mid:#3a4da3;--low:#6a7fd0;--hill:#2f3b8a;--sand:#8c86d6;--sand2:#b9b3f0;--gap:#5063b8;--dim:#7d86bd;--rays:.05}
+[data-world="4"]{--top:#03202f;--mid:#07405c;--low:#0c6076;--hill:#052f45;--sand:#12586e;--sand2:#1c7284;--gap:#0f5069;--dim:#4b7d8c;--rays:.05}

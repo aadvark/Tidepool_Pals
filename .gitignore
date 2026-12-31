@@ -8,3 +8,5 @@ local.properties
 build/
 *.keystore
 *.jks
+dist-site/
+!download/*.apk
